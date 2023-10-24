@@ -12,20 +12,20 @@
 # Аномалии
 
 ---
-### Аномалии при добавянето 
+## Аномалии при добавянето 
 
-![[Insertion_anomaly.png|1000]]
-
----
-### Аномалии при ъпдейтването
-
-![[420px-Update_anomaly.png|1000]]
+![Insertion](Attachments\Insertion_anomaly.png)
 
 ---
+## Аномалии при ъпдейтването
 
-### Аномалии при триенето
+![Update_anomaly](Attachments\420px-Update_anomaly.png)
 
-![[420px-Deletion_anomaly.png|1000]]
+---
+
+## Аномалии при триенето
+
+![Deletion_anomaly.png](Attachments\420px-Deletion_anomaly.png)
 
 ---
 
@@ -41,15 +41,12 @@
 
 Пример за ненормализирана таблица
 
-<div style="font-size:0.5em;">
-
 |Customer|Customer ID|Transactions|
 |---|---|---|
 |Abraham|1|\|Transaction ID\|Date\|Amount\|<br>\|12890\|14-Oct-2003\|−87\|<br>\|12904\|15-Oct-2003\|−50\||
 |Isaac|2|\|Transaction ID\|Date\|Amount\|<br>\|12898\|14-Oct-2003\|−21\||
 |Jacob|3|\|Transaction ID\|Date\|Amount\|<br>\|12907\|15-Oct-2003\|−18\|<br>\|14920\|20-Nov-2003\|−70\|<br>\|15003\|27-Nov-2003\|−60\||
 
-</div>
 
 ---
 
