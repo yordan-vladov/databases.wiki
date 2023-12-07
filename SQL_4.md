@@ -1,11 +1,12 @@
+# SQL_4
+
 ## Какво сме научили до сега
 
 - **SELECT** - избираме колоните, които искат да се запазят в резултната релация
-- FROM - релацията от която избираме колоните
-- WHERE - условията, които всеки ред от изходната релация трябва да изпълнят
-- GROUP BY - групират редове с еднакви стойности в "сумарни редове"
-- HAVING - ограничение, което всички групи трябва да спазват в изходаната релация
-
+- **FROM** - релацията от която избираме колоните
+- **WHERE** - условията, които всеки ред от изходната релация трябва да изпълнят
+- **GROUP BY** - групират редове с еднакви стойности в "сумарни редове"
+- **HAVING** - ограничение, което всички групи трябва да спазват в изходаната релация
 
 ## Какво ще научим днес
 
@@ -14,10 +15,9 @@
 
 ## Синтаксис за ORDER
 
-```MySQL
+```sql
 ORDER BY <order-item-list>
 ```
-
 
 - \<order-item-list> - списък от \<order-item> елементи, разделени със запетайка
 - \<order-item> : \<column> \<direction>
@@ -26,37 +26,34 @@ ORDER BY <order-item-list>
 - елементите на първите места са с по-голям приоритет
 - прилага се **след** групиране (при **group-by** заявки)
 
-
 ## Ограничаване на размера на изхода (LIMIT)
 
-```MySQL
+```sql
 LIMIT <Number>
 ```
 
 - показва първите \<Number> на брой реда от резултатната релация
 
-
 ## Непознати стойности
 
 - Непознати стойности се наричат **NULL** в SQL
 - SQL използва Троична логика
-	- Резултатът от проверка може да бъде true, false или NULL
+  - Резултатът от проверка може да бъде true, false или NULL
 - Проверка на операция
-	- \<expression> = TRUE
-	- \<expression> = FALSE
-	- \<expression> IS NULL (а не: "= NULL")
+  - \<expression> = TRUE
+  - \<expression> = FALSE
+  - \<expression> IS NULL (а не: "= NULL")
 - ако ``WHERE <условие>`` е равно на NULL - няма резултатен ред!
 
 ## Упражнение (5 минути)
 
 - Познайте (или тествайте) резултатите:
-	- ``SELECT 3 = NULL ``
-	- ``SELECT NULL = NULL ``
-	- ``SELECT NULL IS NULL ``
-	- ``SELECT NULL IS NOT NULL ``
-	- ``SELECT TRUE OR NULL ``
-	- ``SELECT TRUE AND NULL``
-
+  - ``SELECT 3 = NULL``
+  - ``SELECT NULL = NULL``
+  - ``SELECT NULL IS NULL``
+  - ``SELECT NULL IS NOT NULL``
+  - ``SELECT TRUE OR NULL``
+  - ``SELECT TRUE AND NULL``
 
 ## JOIN с непознати стойности
 
@@ -64,14 +61,14 @@ LIMIT <Number>
 - **Премахва** редове, които нямат съвпадения в другата таблица
 - Понякога искаме да запазим несъвпадащи редове
 - Можем да направим това чрез **OUTER JOIN**
-	- запълва липсващите полета с **NULL**
+  - запълва липсващите полета с **NULL**
 
 - Ако искаме да запазим редовете на **лявата таблица** (плюс резултатът от **standard join**):
-	- ``<table-1> LEFT OUTER JOIN <table-2> ON ...``
+  - ``<table-1> LEFT OUTER JOIN <table-2> ON ...``
 - Ако искаме да запазим редовете на **дясната таблица** (плюс резултатът от **standard join**):
-	- ``<table-1> RIGHT OUTER JOIN <table-2> ON ...
+  - ``<table-1> RIGHT OUTER JOIN <table-2> ON ...``
 - Ако искаме да запазим редовете на **двете таблици** (плюс резултатът от **standard join**):
-	- ``<table-1> FULL OUTER JOIN <table-2> ON ...
+  - ``<table-1> FULL OUTER JOIN <table-2> ON ...``
 
 ## Пример с OUTER JOIN
 
@@ -83,50 +80,50 @@ Courses(Cid, Cname)**
 
 искаме да видим броят на курсовете, към които е записан всеки ученик
 
-```MySQL
+```sql
 SELECT Sname, Count(*) FROM Students JOIN Enrollment ON (Students.sid = Enrollment.sid) GROUP BY Sname
 ```
 
 ако напишем
 
-```MySQL
+```sql
 SELECT Sname, Count(*) FROM Students LEFT OUTER JOIN Enrollment ON (Students.sid = Enrollment.sid) GROUP BY Sname
 ```
 
 учениците, които не са записани в курс, ще с появат в резултатната таблица с 1 бройка. Ние искаме да отразим броят записвания на всеки ученик, т.е тези, които не са се записали да имат брой 0.
 
-```MySQL
+```sql
 SELECT Sname, Count(cid) FROM Students LEFT OUTER JOIN Enrollment ON (Students.sid = Enrollment.sid) GROUP BY Sname
 ```
 
 ## Операции върху групи
 
 - Обединение на две заявки
-	- \<query-1> UNION \<union-2>: премахва повторения
-	- \<query-1> UNION ALL \<union-2>: запазва повторения
+  - \<query-1> UNION \<union-2>: премахва повторения
+  - \<query-1> UNION ALL \<union-2>: запазва повторения
 
 - Сечението на две заявки
-	- \<query-1> INTERSECT \<query-2>
+  - \<query-1> INTERSECT \<query-2>
 
 - Разликата между две заявки
-	- \<query-1> EXCEPT \<query-2>
+  - \<query-1> EXCEPT \<query-2>
 
 - Резултатите от  \<query-1> и \<query-2> трябва да бъдат съпоставими
 
 ## Вложени заявки
 
 - Можем да **заявки като част** от друга заявка. Например:
-	- Заявка вместо таблица във **FROM** клаузата
-	- Заявка вместо условие във **WHERE** клаузата 
-- **Заявка** (притежаваща заявка) и **подзаявка** (притежавана заявка) 
+  - Заявка вместо таблица във **FROM** клаузата
+  - Заявка вместо условие във **WHERE** клаузата
+- **Заявка** (притежаваща заявка) и **подзаявка** (притежавана заявка)
 - **Корелирани** и **некорелирани** подзаявки
-	- корелираните заявки реферират към притежаващата заявка
+  - корелираните заявки реферират към притежаващата заявка
 
-## Примери
+**Примери:**
 
 Разполагайки със следната релации:
 
-**Students(Sid, Sname,gpa)**
+***Students(Sid, Sname,gpa)***
 
 Искаме да намерим всички ученици с най-висок среден успех
 
@@ -134,23 +131,21 @@ SELECT Sname, Count(cid) FROM Students LEFT OUTER JOIN Enrollment ON (Students.s
 SELECT Sname FROM Students WHERE gpa >= (SELECT MAX(gpa) FROM Students)
 ```
 
-
 ## Подзаявки в условия
 
 - Проверка дали резултатът от заявка е **празен**
-	- ``EXISTS(<sub-query>)``: връща TRUE ако заявката не е празна
+  - ``EXISTS(<sub-query>)``: връща TRUE ако заявката не е празна
 - Проверка дали резултатът от заявка **съдържа определена стойност**
-	- ``<value> IN (<sub-query>)``: връща TRUE ако заявката съдържа стойноста
+  - ``<value> IN (<sub-query>)``: връща TRUE ако заявката съдържа стойноста
 - Проверка дали условието е изпълнено за всички/някои редове от подзаявката
-	- ``<value> >= ALL(<sub-query>)`` връща TRUE ако \<value> е по-голям от всички редове на подзаявката
-	- ``<value> >= АNY(<sub-query>)`` връща TRUE ако \<value> е по-голям от някои от редовете на подзаявката
+  - ``<value> >= ALL(<sub-query>)`` връща TRUE ако \<value> е по-голям от всички редове на подзаявката
+  - ``<value> >= АNY(<sub-query>)`` връща TRUE ако \<value> е по-голям от някои от редовете на подзаявката
 
-
-## Пример
+**Пример:**
 
 Разполагайки със следната релации:
 
-**Students(Sid, Sname,gpa)**
+***Students(Sid, Sname,gpa)***
 
 Какво би направила следната заявка?
 
@@ -164,20 +159,20 @@ SELECT Sname FROM Students WHERE gpa >= (SELECT MAX(gpa) FROM Students)
 - некорелираните подзаявки са малко "по-лесни"
 - При корелирани подзаявки подзаявката реферира към притежаващите я заявки
 
-## Пример
+**Пример:**
 
 Разполагайки със следната релации:
 
-**Students(Sid, Sname,gpa)**
+***Students(Sid, Sname,gpa)***
 
 Какво би направила следната заявка?
 
-```MySQL
+```sql
 SELECT S1.Sname,S1.gpa FROM Students S1 WHERE S1.gpa >= ALL(SELECT S2.gpa FROM Students S2 WHERE S1.Sname = S2.Sname)
 ```
 
 А тази?
 
-```MySQL
+```sql
 SELECT Sname,max(gpa) FROM Students GROUP BY Sname 
 ```

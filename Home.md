@@ -1,1 +1,1 @@
-Welcome to the databases wiki!
+# Welcome to the databases wiki
