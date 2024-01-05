@@ -160,6 +160,31 @@ ALTER TABLE enrollment
 ADD FOREIGN KEY(cid) REFERENCES course(cid);
 ```
 
+## Съкратен запис
+
+Ако искаме да въведем ограниченията още при създаването на таблиците:
+
+```sql
+CREATE TABLE student(
+    sid int primary key,
+    sname text
+);
+
+CREATE TABLE course(
+    cid int auto_increment primary key,
+    cname text
+);
+
+CREATE TABLE enrollment(
+    sid int,
+    cid int,
+    foreign key(sid) references student(sid),
+    foreign key(cid) references course(cid),
+    primary key(sid,cid)
+
+);
+```
+
 ## Упражнение 1 ( 5 минути )
 
 - Замона иска да започне да продава книги чрез Уеб Магазин
