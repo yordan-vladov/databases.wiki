@@ -183,7 +183,7 @@
 
 - Решение с необвързана подзаявка и IN:
 
-[[image/Screenshot_from_2024-02-05_11-44-19.png]]
+[[images/Screenshot_from_2024-02-05_11-44-19.png]]
 
 ---
 
